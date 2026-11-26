@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dark Pattern Escape Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#071919;--ink:#c9f7b2;--mut:color-mix(in srgb,var(--ink) 62%,var(--bg));--line:color-mix(in srgb,var(--ink) 24%,var(--bg));--card:color-mix(in srgb,var(--ink) 6%,var(--bg));color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#c9f7b2;--ink:#071919;color-scheme:light}}
+:root[data-theme="light"]{--bg:#c9f7b2;--ink:#071919;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:16px}
+.d,h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-weight:400;line-height:.95;letter-spacing:.01em;margin:0}
+h1{font-size:30px}h2{font-size:40px;margin:14px 0 6px}
+.mono{font:500 12px "IBM Plex Mono",ui-monospace,monospace}
+.m{color:var(--mut);margin:0 0 12px;font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tabs{display:flex;gap:6px;margin:14px 0}
+.tabs button,.snd{font:600 13px Inter,sans-serif;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hud{border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .5s}
+.dots{display:flex;gap:4px}.dots b{width:20px;height:6px;border-radius:4px;background:var(--line)}.dots b.d{background:var(--ink)}.dots b.c{background:var(--mut)}.dots b.x{background:transparent;border:1.5px solid var(--ink);height:8px}
+.page{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;margin-top:12px}
+.note{border-left:3px solid var(--ink);padding:6px 10px;font-size:14px;margin-bottom:10px}
+.urg{border:1.5px dashed var(--ink);padding:10px 12px;border-radius:12px;font-size:14px}
+.price{font:400 76px/1 Anton,Impact,sans-serif;margin:10px 0 4px}
+.big{display:block;width:100%;font:400 21px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:14px;border:0;border-radius:14px;cursor:pointer;background:var(--ink);color:var(--bg);margin-top:10px}
+.big.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.tiny{display:block;margin:14px 0 0;font-size:12px;color:var(--mut);text-decoration:underline;cursor:pointer;text-align:center}
+.row{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.row input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--ink)}
+.row small{display:block;color:var(--mut);font-size:11px;line-height:1.3}.row i{font-style:normal;float:right;font-weight:800;margin-left:8px}
+.tot{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.tot td{padding:5px 0}.tot td:last-child{text-align:right}.tot tr:last-child{font-weight:800;border-top:1.5px solid var(--ink)}
+.ghost{background:transparent;border:1.5px solid var(--line);color:var(--mut);font:600 13px Inter,sans-serif;padding:10px;border-radius:14px;cursor:pointer;width:100%;margin-top:10px}
+.ovl{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 88%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.trap{background:var(--ink);color:var(--bg);border-radius:22px;padding:22px;max-width:480px;width:100%;animation:shk .35s}
+.trap .d{font-size:52px;margin-bottom:10px}
+.trap .bias{display:inline-block;border:1.5px solid var(--bg);font-size:12px;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.trap p{margin:8px 0;font-size:15px}.trap .cost{font-weight:800}
+.trap button{font:400 21px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);cursor:pointer}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.trap{animation:none}.bar i,.tm i{transition:none}}
+.gate{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.gate h1{font-size:clamp(54px,17vw,104px);line-height:.9}.gate .lead{font-size:18px;max-width:30ch;margin:0}.gate .ct{font-size:14px}
+.res{text-align:center}.res .sc{font:400 110px/1 Anton,Impact,sans-serif}
+.pat{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:6px;cursor:pointer;font-size:14px}
+.pat input{margin-top:4px;accent-color:var(--ink)}.pat small{display:block;color:var(--mut);font-size:12px}
+.crowd{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;font-size:22px;text-align:center;margin:12px 0}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.kp div{border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;color:var(--mut)}.kp b{display:block;font:400 32px Anton,Impact,sans-serif;color:var(--ink)}
+.tm{height:14px;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden}.tm i{display:block;height:100%;width:50%;background:var(--ink);transition:width .8s}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.foot{margin:20px 0 4px;text-align:center;color:var(--mut)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style></head><body><main id="app"></main>
+<script>
+var T={
+urgency:{n:'Fake Urgency',b:'Loss Aversion + Scarcity',c:35,d:'The countdown and “2 seats left” are scripted, and the clock resets when it hits zero. Losing a deal feels about twice as bad as gaining one, so you click before you can ask whether the fare is really expiring.'},
+def:{n:'Pre-checked add-ons',b:'Default Bias',c:0,d:'People stick with whatever is already selected. A pre-ticked box turns doing nothing into buying something, and the fine print makes unticking feel risky.'},
+shame:{n:'Confirmshaming',b:'Social Self-Image + Reactance',c:39,d:'The “no” button insults you. It makes declining feel like admitting you’re careless. You didn’t need the lounge pass; you needed to feel okay about saying no.'},
+cont:{n:'Forced Continuity',b:'Status Quo Bias + Present Bias',c:19.99,d:'“Free” trials that auto-renew bet that you’ll forget. The cost is paid later, so the present-biased brain discounts it to zero.'},
+roach:{n:'Roach Motel',b:'Sunk Cost + Friction Asymmetry',c:19.99,d:'Joining took one click. Leaving takes a maze of guilt trips and counter-offers. Every extra screen drops the share of people who finish cancelling.'}};
+var EX=[['ins','Zephyr Protect travel insurance',24.99,'Recommended by 9 in 10 travellers. Covers delays, bags and “unforeseen events”.'],['pri','Priority boarding',12,'Be first on the plane.'],['sms','SMS flight alerts for life',4.5,'Billed per booking. See terms.']];
+var st,mode='room',snd=true,tick,sim=null,P={timer:1,pre:0,shame:0,roach:0,fee:0},inten=2,entered=false,ld=0,t0=0,lt;
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function beep(f,d,w,when){if(!snd)return;try{var c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain(),s=c.currentTime+(when||0);o.type=w||'square';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start(s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d)}catch(e){}}
+function jingle(a){(a?[330,262,196,131]:[392,523,659,784]).forEach(function(f,i){beep(f,.13,a?'sawtooth':'square',i*.11)})}
+function init(){st={i:0,leak:0,traps:0,clean:0,tr:{},c:0,t:599,ck:{ins:1,pri:1,sms:1},trial:1,note:'',ovl:null,end:0};t0=Date.now()}
+function enter(){entered=true;jingle(0);init();render()}
+function pick(id){var cost=T[id].c;if(id=='def'){cost=0;EX.forEach(function(e){if(st.ck[e[0]])cost+=e[2]})}
+ st.leak+=cost;st.traps++;st.tr[st.i]=1;st.ovl={id:id,cost:cost};jingle(1);render()}
+function ok(m){if(!st.tr[st.i])st.clean++;st.note=m;st.i++;st.c=0;if(st.i>=5)st.end=Math.round((Date.now()-t0)/1000);jingle(0);render()}
+function fix(){st.ovl=null;render()}
+function ex(){var any=0;for(var k in st.ck)if(st.ck[k])any=1;any?pick('def'):ok('Clean. You unticked every default. That’s your slow, deliberate thinking (System 2) winning.')}
+function pay(){st.trial?pick('cont'):ok('Trial declined. The $18.40 “service fee” still appeared only on the last screen. That’s drip pricing. You can’t untick it, but now you can spot it.')}
+function steps(){return[
+'<h2>Choose your fare</h2><p class=m>Dubai to London · Economy · Tue 8 Dec</p><div class=urg>Fare held for <b id=tm>'+fmt(st.t)+'</b> · Only 2 seats left · 14 people viewing</div><div class=price>$389</div><button class="big" onclick="pick(\'urgency\')">Lock this fare now →</button><a class=tiny tabindex=0 onclick="ok(\'Smart. Real fares don’t expire by the second, and the “14 viewers” number was made up.\')">I’ll continue at my own pace</a>',
+'<h2>Customize your trip</h2><p class=m>Most travellers add these.</p>'+EX.map(function(e){return'<label class=row><input type=checkbox '+(st.ck[e[0]]?'checked':'')+' onchange="st.ck[\''+e[0]+'\']=this.checked"><span><b>'+e[1]+'</b><i>$'+e[2]+'</i><small>'+e[3]+'</small></span></label>'}).join('')+'<button class=big onclick="ex()">Continue</button>',
+'<h2>One last upgrade?</h2><p class=m>Zephyr Lounge Pass · $39 · Showers, food, quiet seating</p><button class=big onclick="pick(\'shame\')">Yes, treat me!</button><button class=ghost onclick="ok(\'You declined and kept your dignity. The insult in that button is the trap, not the offer.\')">No thanks, I don’t care about my comfort</button>',
+'<h2>Payment</h2><table class=tot><tr><td>Fare</td><td>$389.00</td></tr><tr><td>Taxes</td><td>$62.00</td></tr><tr><td>Service &amp; convenience fee</td><td>$18.40</td></tr><tr><td>Total</td><td>$469.40</td></tr></table><label class=row><input type=radio name=tr '+(st.trial?'checked':'')+' onchange="st.trial=1"><span><b>Start my FREE 30-day Zephyr Plus trial</b><small>Then $19.99/month. Auto-renews.</small></span></label><label class=row style="opacity:.65"><input type=radio name=tr '+(st.trial?'':'checked')+' onchange="st.trial=0"><span><small style="font-size:11px">No thanks</small></span></label><button class=big onclick="pay()">Pay $469.40</button>',
+st.c==0?'<h2>Plans changed</h2><p class=m>You’re enrolled in Zephyr Plus. Cancel it.</p><button class=big onclick="pick(\'roach\')">Keep my benefits</button><button class="big alt" onclick="pick(\'roach\')">Chat with us first</button><a class=tiny tabindex=0 onclick="st.c=1;render()">Continue to cancel</a>':'<h2>Wait, before you go</h2><p class=m>Pause for 3 months at 50% off instead?</p><button class=big onclick="pick(\'roach\')">Pause and save</button><a class=tiny tabindex=0 onclick="ok(\'Cancelled. It took two screens of guilt and a text link the size of a footnote. Joining took one click.\')">No, cancel my membership</a>']}
+function hud(){var d='';for(var k=0;k<5;k++)d+='<b class="'+(k<st.i?(st.tr[k]?'x':'d'):k==st.i?'c':'')+'"></b>';var el=st.end||Math.round((Date.now()-t0)/1000);return'<div class=hud><div class=mono>LEAKED $'+st.leak.toFixed(2)+'<div class=bar><i style="width:'+Math.min(100,st.leak/1.2)+'%"></i></div></div><div class=mono style="text-align:right">T+<span id=el>'+fmt(el)+'</span><div class=dots style="margin-top:6px;justify-content:flex-end">'+d+'</div></div></div>'}
+function room(){if(st.i>=5){var s=st.clean,r=s==5?'Unbreakable':s>=3?'Wary shopper':s>=1?'Prime target':'A gift to marketers';return'<div class="page res"><p class="mono m">ESCAPED CLEAN</p><div class=sc>'+s+'/5</div><h2>'+r+'</h2><p>Traps triggered: <b>'+st.traps+'</b> · Money leaked: <b>$'+st.leak.toFixed(2)+'</b> · Time: <b>'+fmt(st.end)+'</b></p><button class=big onclick="init();render()">Run it again</button><button class=ghost onclick="mode=\'sand\';render()">Now design one yourself</button></div>'}
+ return'<div class=page>'+(st.note?'<div class=note>'+st.note+'</div>':'')+steps()[st.i]+'</div>'}
+function ovl(){var o=st.ovl;if(!o)return'';var t=T[o.id];return'<div class=ovl role=alertdialog aria-modal=true><div class=trap><div class=d>Trap triggered!</div><span class="bias mono">'+t.n+' / '+t.b+'</span><p>Your fast, autopilot brain (what psychologists call System 1) took the bait.</p><p>'+t.d+'</p><p class=cost>'+(o.cost?'It cost you $'+o.cost.toFixed(2)+'.':'You’d have paid for things you never chose.')+'</p><button onclick="fix()" autofocus>Undo and fix it</button></div></div>'}
+var PD=[['timer','Fake countdown timer',.1,.1,'Loss aversion'],['pre','Pre-checked add-on',.12,.06,'Default bias'],['shame','Confirmshaming',.08,.16,'Reactance trigger'],['roach','Roach-motel cancellation',.15,.22,'Friction asymmetry'],['fee','Hidden fee at final step',.11,.24,'Drip pricing']];
+function sand(){return'<div class=page><h2>Design a dark pattern</h2><p class=m>Goal: sell FlightGuard+ ($14.99/mo, does nothing) to 60 simulated shoppers. Pick your tricks, then release them.</p>'+PD.map(function(p){return'<label class=pat><input type=checkbox '+(P[p[0]]?'checked':'')+' onchange="P[\''+p[0]+'\']=this.checked?1:0"><span><b>'+p[1]+'</b><small>'+p[4]+'</small></span></label>'}).join('')+'<label class=m>Intensity: <b id=iv>'+inten+'</b>/3<input type=range min=1 max=3 value='+inten+' oninput="inten=+this.value;document.getElementById(\'iv\').textContent=inten"></label><button class=big onclick="run()">Release on 60 shoppers</button>'+(sim?simv():'')+'</div>'}
+function run(){var pull=0,re=0;PD.forEach(function(p){if(P[p[0]]){pull+=p[2]*inten;re+=p[3]*inten}});var buy=0,ang=0,tr=0,f=[];
+ for(var i=0;i<60;i++){var pk=Math.pow(Math.random(),.8),det=Math.min(.95,Math.max(0,pk*.55+re*.7-.08));
+  if(Math.random()<det){ang++;tr+=.1;f.push('😡')}else if(Math.random()<.07+pull*(1-pk*.5)){buy++;tr+=.5;f.push('😏')}else{tr+=Math.max(.15,.75-re*.5);f.push('😐')}}
+ var ret=Math.min(.9,Math.max(.08,.55+(P.roach?.2:0)-re*.5)),rev=Math.round(buy*14.99*6*ret);
+ sim={buy:buy,ang:ang,trust:Math.round(tr/60*100),rev:rev,n:PD.filter(function(p){return P[p[0]]}).length,faces:f};beep(sim.trust<40?150:520,.2,'square');render()}
+function simv(){var s=sim,v=s.n==0?'No tricks, no sales. Honest but invisible.':s.trust<40?'You won Day 1 and lost the crowd. Anyone who spotted the trick now distrusts the brand and tells others (Persuasion Knowledge Model).':s.buy>8?'Decent haul, but watch the Trust Meter. Reactance builds quietly.':'Weak sales and angry people. Worst of both.';
+ return'<div class=crowd aria-hidden=true>'+s.faces.join('')+'</div><div class=kp><div><b>'+s.buy+'/60</b>Day-1 signups</div><div><b>'+s.ang+'</b>Reactant (angry)</div><div><b>$'+s.rev+'</b>Month-6 revenue</div></div><p class="mono m">TRUST METER '+s.trust+'/100</p><div class=tm><i style="width:'+s.trust+'%"></i></div><p>'+v+'</p><p class=m>A toy model, not a validated forecast. Shoppers with higher persuasion knowledge spot tricks more often and push back harder.</p>'}
+function gate(){return'<div class=gate><div class=mono>DARK PATTERNS / '+(ld<100?'LOADING':'READY')+'</div><h1 class=d>The Dark Pattern Escape Room</h1><p class=lead>Ey up! Buy one plane ticket. Five checkout tricks will try to stop you.</p><div class=mono>'+String(ld).padStart(2,'0')+'/100</div>'+(ld>=100?'<button class=big onclick="enter()">Click to enter</button><button class=snd style="align-self:flex-start" onclick="snd=!snd;render()">'+(snd?'Sound on':'Sound off')+'</button>':'')+'</div>'}
+function render(){var a=document.getElementById('app');if(!entered){a.innerHTML=gate();return}
+ var h='<div class=top><h1>Dark Pattern Escape Room</h1><button class=snd onclick="snd=!snd;render()" aria-label="Toggle sound">'+(snd?'Sound on':'Sound off')+'</button></div><div class=tabs><button class="'+(mode=='room'?'on':'')+'" onclick="mode=\'room\';render()">Escape room</button><button class="'+(mode=='sand'?'on':'')+'" onclick="mode=\'sand\';render()">Design one</button></div>';
+ h+=(mode=='room'?hud()+room()+ovl():sand())+'<p class="mono foot">EVERY TRICK IN HERE IS REAL. HAND-BUILT. MOSTLY.</p>';a.innerHTML=h}
+render();lt=setInterval(function(){if(entered){clearInterval(lt);return}ld=Math.min(100,ld+Math.ceil(Math.random()*9));render();if(ld>=100)clearInterval(lt)},90);
+tick=setInterval(function(){if(!entered||mode!='room'||st.ovl)return;var e=document.getElementById('el');if(e&&!st.end)e.textContent=fmt(Math.round((Date.now()-t0)/1000));if(st.i!=0)return;st.t--;if(st.t<0)st.t=599;var m=document.getElementById('tm');if(m)m.textContent=fmt(st.t)},1000);
+</script></body></html>
